@@ -3,31 +3,35 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MONOLITH</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONOLITH — Creative Developer Portfolio</title>
+    <meta name="description" content="MONOLITH: portfolio of a creative developer building high-performance, brutalist digital experiences. Selected works, stack and contact.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MONOLITH — Creative Developer Portfolio">
+    <meta property="og:description" content="High-performance digital architecture and brutalist aesthetics.">
+    <meta property="og:image" content="https://YOUR_DOMAIN/profile.jpeg"> <!-- EDIT: absolute URL -->
+    <meta name="twitter:card" content="summary_large_image">
+    <script>try{if(Date.now()-(+localStorage.getItem('monolith_seen')||0)<864e5)document.documentElement.classList.add('skip-loader')}catch(e){}</script>
     <link rel="icon" type="image/png" href="icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Syne:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function() {
-            emailjs.init("YOUR_PUBLIC_KEY");
-        })();
-    </script>
+    
 
     <style>
         :root {
             --bg-color: #050505;
             --text-main: #eeeeee;
-            --wheel-size: 580px;
+            --wheel-size: clamp(420px, 72vh, 580px);
+            --content-left: calc(var(--wheel-size) / 2 + 30px);
             --title-font: 'Syne', sans-serif;
             --mono-font: 'Space Mono', monospace;
             --hazard-yellow: #ffcc00;
             --wheel-outline: rgba(255, 204, 0, 0.35);
             --brand-width: 100px;
             --safety-gap: 60px;
-            --header-height: 180px;
+            --header-height: clamp(120px, 22vh, 180px);
             --reveal-speed: 1.3s;
             --wheel-travel-speed: 1.7s;
             --return-speed: 1.7s;
@@ -36,9 +40,7 @@
         }
 
         /* GLOBAL CURSOR HIDE */
-        *, body, html, a, button, input, textarea, [onclick], .close-project {
-            cursor: none !important;
-        }
+        html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 
         html {
             scroll-behavior: smooth;
@@ -317,7 +319,7 @@
             height: 100vh;
             position: fixed;
             z-index: 10;
-            padding-left: 320px;
+            padding-left: var(--content-left);
             padding-right: calc(var(--brand-width) + var(--safety-gap));
             transition: opacity 0.8s ease;
         }
@@ -372,7 +374,7 @@
 
         .map-container {
             width: 100%;
-            height: 310px;
+            height: clamp(200px, 38vh, 310px);
             background: #0a0a0a;
             border: 1px solid #111;
             overflow: hidden;
@@ -582,7 +584,7 @@
             left: 50%;
             top: 50%;
             transform-origin: 0% 0%;
-            transform: rotate(calc(72deg * var(--i))) translateX(220px);
+            transform: rotate(calc(72deg * var(--i))) translateX(calc(var(--wheel-size) * 0.379));
             transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
@@ -598,7 +600,7 @@
         }
 
         .inner-label.active {
-            transform: rotate(calc(72deg * var(--i))) translateX(250px);
+            transform: rotate(calc(72deg * var(--i))) translateX(calc(var(--wheel-size) * 0.431));
         }
 
         .inner-label.active span {
@@ -726,6 +728,46 @@
             .bento-grid { grid-template-columns: 1fr; }
             .close-project { position: relative !important; bottom: 0 !important; left: 0 !important; margin-top: 20px; margin-left: 20px; margin-bottom: 40px; }
         }
+
+        /* ===== READABILITY / A11Y / RESPONSIVE ===== */
+        .desc-container { font-size: 13px; line-height: 1.75; color: #b5b5b5; text-transform: none; }
+        .scramble-body { max-width: 62ch; }
+        .side-info { font-size: 10px; color: #808080; }
+        .scramble-h2 { font-size: 0.75rem; color: #8a8a8a; }
+        .bento-box .box-tag { font-size: 9px; color: #808080; }
+        .bento-box .box-title { font-size: 11px; }
+        .bento-box .box-list { font-size: 10px; color: #a0a0a0; }
+        #scroll-hint { font-size: 10px; opacity: 0.8; }
+        .identity-name { font-family: var(--title-font); color: var(--hazard-yellow); letter-spacing: 3px; font-size: 1rem; margin-bottom: 10px; }
+        :focus-visible { outline: 2px solid var(--hazard-yellow); outline-offset: 2px; }
+        html.skip-loader #preloader { display: none; }
+        .work-item { display: flex; gap: 14px; width: 100%; max-width: 420px; text-align: left; background: transparent; color: #b5b5b5; border-bottom: 1px solid #1a1a1a; padding: 12px 0; font-size: 12px; letter-spacing: 2px; font-weight: 400; }
+        .work-item:hover { background: transparent; color: var(--hazard-yellow); padding-left: 8px; }
+        .work-item .wi-num { color: #666; } .work-item .wi-arrow { margin-left: auto; }
+        #form-status { font-size: 10px; letter-spacing: 2px; margin-top: 10px; min-height: 14px; color: var(--hazard-yellow); }
+        #form-status.err { color: #ff5a4d; }
+        #project-detail { overflow-y: auto; }
+        .detail-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; max-width: 1200px; }
+        .detail-media { aspect-ratio: 16 / 10; border: 1px solid #1a1a1a; background: #0a0a0a; position: relative; overflow: hidden; }
+        .detail-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .media-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: 3px; color: #666; background: repeating-linear-gradient(45deg, transparent 0 14px, rgba(255,255,255,0.03) 14px 15px); }
+        .detail-meta { display: flex; gap: 28px; margin-bottom: 22px; }
+        .meta-item small { display: block; font-size: 9px; color: #808080; letter-spacing: 2px; }
+        .meta-item span { color: #fff; font-size: 12px; }
+        .detail-block { margin-bottom: 20px; }
+        .detail-block h3 { margin: 0 0 6px; font-size: 10px; letter-spacing: 3px; color: var(--hazard-yellow); }
+        .detail-block p { margin: 0; font-size: 14px; color: #c4c4c4; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip { border: 1px solid #2a2a2a; padding: 5px 9px; font-size: 10px; letter-spacing: 1px; color: #ccc; }
+        .detail-link { display: inline-block; border: 1px solid var(--hazard-yellow); color: var(--hazard-yellow); padding: 12px 18px; font-size: 10px; letter-spacing: 3px; text-decoration: none; transition: 0.3s; }
+        .detail-link:hover { background: var(--hazard-yellow); color: #000; }
+        @media (min-width: 769px) {
+            .close-project { position: fixed !important; }
+            #project-detail .desc-container { margin: 140px 0 0 20px; width: calc(100vw - var(--brand-width) - var(--safety-gap) - 40px); max-width: 1200px; padding-bottom: 120px; }
+        }
+        @media (max-width: 768px) { .detail-grid { grid-template-columns: 1fr; gap: 24px; } .desc-container { font-size: 14px; } }
+        @media (max-height: 700px) { :root { --header-height: 110px; } .stable-h1 { font-size: clamp(2rem, 5vw, 3.2rem); } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
     </style>
 </head>
 
@@ -770,7 +812,7 @@
                 <div class="content-layout">
                     <div class="side-info"><span><b>LOC</b>EARTH</span><span><b>SYS</b>01</span></div>
                     <div class="desc-container">
-                        <div class="scramble-body">Creative developer specialized in high-performance digital architecture and brutalist aesthetics. Focused on bridging raw logic with immersive visuals. I build digital structures that prioritize technical precision and functional impact. My process involves dissecting complex challenges and reassembling them into streamlined, aesthetic environments. Driven by the void between design and engineering, I specialize in crafting experiences that are as technically sound as they are visually arresting. Every line of code is a structural choice in the pursuit of digital permanence.</div>
+                        <div class="scramble-body"><span class="identity-name" style="display:block">YOUR_NAME // CREATIVE_DEVELOPER</span>I build fast, precise interfaces with a brutalist eye. I take complex problems apart and rebuild them as clean, immersive experiences that are technically sound and visually deliberate. Every line of code is a structural choice.</div>
                         <div id="scroll-hint">SCROLL_TO_NAVIGATE</div>
                     </div>
                 </div>
@@ -783,9 +825,9 @@
                     <div class="desc-container">
                         <div class="scramble-body">Selected code archives. Optimized for visual impact and technical efficiency. Projects built to endure the digital void.</div>
                         <div style="margin-top:10px;">
-                            <div style="cursor:pointer; margin-bottom:10px; font-family:var(--mono-font); font-size:10px; color:#555;" onclick="openProject('PILLAR_PROJECT')"><span>01 // PILLAR_PROJECT</span></div>
-                            <div style="cursor:pointer; margin-bottom:10px; font-family:var(--mono-font); font-size:10px; color:#555;" onclick="openProject('VOID_CORE')"><span>02 // VOID_CORE</span></div>
-                            <div style="cursor:pointer; margin-bottom:10px; font-family:var(--mono-font); font-size:10px; color:#555;" onclick="openProject('iGLOO')"><span>03 // iGLOO</span></div>
+                            <button class="work-item" onclick="openProject('PILLAR_PROJECT')"><span class="wi-num">01</span><span>PILLAR_PROJECT</span><span class="wi-arrow">→</span></button>
+                            <button class="work-item" onclick="openProject('VOID_CORE')"><span class="wi-num">02</span><span>VOID_CORE</span><span class="wi-arrow">→</span></button>
+                            <button class="work-item" onclick="openProject('iGLOO')"><span class="wi-num">03</span><span>iGLOO</span><span class="wi-arrow">→</span></button>
                         </div>
                     </div>
                 </div>
@@ -812,7 +854,7 @@
                 <div class="content-layout">
                     <div class="side-info"><span><b>AREA</b>0x0</span><span><b>SIG</b>LOW</span></div>
                     <div class="desc-container">
-                        <div class="scramble-body">MONOLITH ARCHIVE IS A TERMINAL-GRADE DIGITAL HUB DESIGNED FOR HIGH-FIDELITY PROJECT EXPOSURE. BUILT ON THE PRINCIPLES OF MINIMALIST BRUTALISM, THIS PLATFORM SERVES AS A REPOSITORY FOR EXPERIMENTAL CODE AND ARCHITECTURAL DESIGN. THE SYSTEM UTILIZES ADVANCED INTERACTIVE LOGIC TO BRIDGE THE GAP BETWEEN USER INTERFACE AND CORE FUNCTIONALITY. EVERY COMPONENT IS OPTIMIZED FOR RAW PERFORMANCE, ENSURING A SEAMLESS DEEP-DIVE INTO THE DIGITAL VOID. WELCOME TO THE CORE.</div>
+                        <div class="scramble-body">Monolith is a terminal-grade hub for high-fidelity project exposure. Built on minimalist brutalism, it serves as a repository for experimental code and architectural design, with interaction logic that bridges interface and core functionality. Welcome to the core.</div>
                     </div>
                 </div>
             </section>
@@ -822,10 +864,12 @@
                 <div class="content-layout contact-layout">
                     <div class="side-info"><span><b>SEC</b>LVL5</span><span><b>KEY</b>RSA</span></div>
                     <div class="desc-container">
-                        <input type="text" id="user_name" placeholder="NAME">
-                        <input type="email" id="user_email" placeholder="EMAIL">
-                        <textarea id="user_message" placeholder="MESSAGE" rows="4"></textarea>
+                        <input type="text" id="user_name" placeholder="NAME" aria-label="Name" autocomplete="name">
+                        <input type="email" id="user_email" placeholder="EMAIL" aria-label="Email" autocomplete="email">
+                        <textarea id="user_message" placeholder="MESSAGE" aria-label="Message" rows="4"></textarea>
+                        <input type="text" id="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
                         <button id="send-btn" onclick="sendMail()">EXECUTE_SEND</button>
+                        <div id="form-status" role="status" aria-live="polite"></div>
                     </div>
                     <div class="map-container"><img src="map.png" alt="Map"></div>
                 </div>
@@ -833,14 +877,21 @@
         </div>
     </main>
 
-    <section id="project-detail">
-        <div class="detail-header-wrap">
-            <h1 class="stable-h1" id="detail-title">PROJECT</h1>
-        </div>
+    <section id="project-detail" aria-label="Project details">
+        <div class="detail-header-wrap"><h1 class="stable-h1" id="detail-title">PROJECT</h1></div>
         <div class="desc-container" id="detail-desc-container">
-            <p id="detail-desc">DATA_EXTRACTED: SYSTEM ARCHITECTURE REVEALED. IMMERSIVE MODULES LOADED INTO PRIMARY BUFFER. SYSTEM STABLE.</p>
+            <div class="detail-grid">
+                <div class="detail-media" id="detail-media"></div>
+                <div class="detail-info">
+                    <div class="detail-meta" id="detail-meta"></div>
+                    <div class="detail-block"><h3>PROBLEM</h3><p id="detail-problem"></p></div>
+                    <div class="detail-block"><h3>RESULT</h3><p id="detail-result"></p></div>
+                    <div class="detail-block"><h3>STACK</h3><div class="chip-row" id="detail-stack"></div></div>
+                    <a class="detail-link" id="detail-link" target="_blank" rel="noopener">VIEW_PROJECT ↗</a>
+                </div>
+            </div>
         </div>
-        <div class="close-project" id="close-project-btn" onclick="closeProject()">[ RE-INITIALIZE_ARCHIVE ]</div>
+        <div class="close-project" id="close-project-btn" role="button" tabindex="0" onclick="closeProject()" onkeydown="if(event.key==='Enter'||event.key==='Escape')closeProject()">[ RE-INITIALIZE_ARCHIVE ]</div>
     </section>
 
     <script>
@@ -859,6 +910,9 @@
         let exiting = false;
         let hasEntered = false;
         let loopRunning = false;
+        let skipBoot = false;
+        const labels = document.querySelectorAll('.inner-label');
+        let lastIdx = -1;
 
         if (!isMobile) scrollHint.innerText = 'SCROLL_ON_THE_WHEEL_TO_NAVIGATE';
 
@@ -877,7 +931,8 @@
         }
 
         window.addEventListener('mousemove', (e) => {
-            if (isMobile) return;
+            if (isMobile || !matchMedia('(pointer: fine)').matches) return;
+            document.documentElement.classList.add('custom-cursor');
             cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
             const target = e.target;
             const overWheel = hasEntered && !detail.classList.contains('visible') && isOverWheel(e.clientX, e.clientY);
@@ -885,8 +940,62 @@
             cursor.classList.toggle('active', overWheel || !!target.closest('a, button, input, textarea, [onclick], .close-project'));
         });
 
+        /* ✏️ EDIT: sample copy. Replace with your real project details (images go in /projects) */
+        const PROJECTS = {
+            PILLAR_PROJECT: { year: '2026', role: 'DESIGN + DEV', status: 'LIVE', image: 'projects/pillar-project.jpg', link: '',
+                problem: 'A brand needed a landing experience that felt architectural instead of templated, without hurting load time.',
+                result: 'A scroll-driven single page that stays smooth on mid-range hardware and gives the brand a distinct identity.',
+                stack: ['REACT', 'GSAP', 'THREE.JS'] },
+            VOID_CORE: { year: '2026', role: 'DEV', status: 'PROTOTYPE', image: 'projects/void-core.jpg', link: '',
+                problem: 'An experiment in rendering large, abstract scenes in the browser with minimal overhead.',
+                result: 'A custom-shader prototype that runs at a steady frame rate and became the base for later visual work.',
+                stack: ['GLSL', 'THREE.JS', 'VITE'] },
+            iGLOO: { year: '2025', role: 'FULL-STACK', status: 'LIVE', image: 'projects/igloo.jpg', link: '',
+                problem: 'A small team needed one place to manage content and deploy updates without a heavy CMS.',
+                result: 'A lightweight, containerised platform the team now ships updates on without developer help.',
+                stack: ['NEXT.JS', 'NODE.JS', 'AWS', 'DOCKER'] }
+        };
+
+        function fillProject(name) {
+            const p = PROJECTS[name] || {}, $ = id => document.getElementById(id);
+            $('detail-title').innerText = name;
+            $('detail-meta').innerHTML = [['YEAR', p.year], ['ROLE', p.role], ['STATUS', p.status]].map(([k, v]) => `<div class="meta-item"><small>${k}</small><span>${v || '—'}</span></div>`).join('');
+            $('detail-problem').innerText = p.problem || '';
+            $('detail-result').innerText = p.result || '';
+            $('detail-stack').innerHTML = (p.stack || []).map(t => `<span class="chip">${t}</span>`).join('');
+            const link = $('detail-link'); link.style.display = p.link ? '' : 'none'; if (p.link) link.href = p.link;
+            const m = $('detail-media'); m.innerHTML = '<div class="media-placeholder">PREVIEW_PENDING</div>';
+            if (p.image) { const img = new Image(); img.alt = name + ' preview'; img.onload = () => { m.innerHTML = ''; m.appendChild(img); }; img.src = p.image; }
+            detail.scrollTop = 0;
+        }
+
+        /* ✏️ EDIT: EmailJS keys. Until set, the form opens the visitor's mail app instead */
+        const MAIL = { publicKey: 'YOUR_PUBLIC_KEY', serviceId: 'YOUR_SERVICE_ID', templateId: 'YOUR_TEMPLATE_ID', fallbackEmail: 'you@example.com' };
+
+        async function sendMail() {
+            const btn = document.getElementById('send-btn'), st = document.getElementById('form-status');
+            const name = document.getElementById('user_name').value.trim(), email = document.getElementById('user_email').value.trim(), msg = document.getElementById('user_message').value.trim();
+            const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
+            if (document.getElementById('hp_field').value) return;
+            if (!name) return say('ERR // NAME_REQUIRED', true);
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('ERR // VALID_EMAIL_REQUIRED', true);
+            if (msg.length < 10) return say('ERR // MESSAGE_TOO_SHORT', true);
+            btn.disabled = true; btn.textContent = 'TRANSMITTING...'; say('');
+            try {
+                if (window.emailjs && MAIL.publicKey !== 'YOUR_PUBLIC_KEY') {
+                    await emailjs.send(MAIL.serviceId, MAIL.templateId, { from_name: name, reply_to: email, message: msg }, MAIL.publicKey);
+                    say('TRANSMISSION_COMPLETE');
+                    ['user_name', 'user_email', 'user_message'].forEach(id => document.getElementById(id).value = '');
+                } else {
+                    location.href = `mailto:${MAIL.fallbackEmail}?subject=${encodeURIComponent('Message from ' + name)}&body=${encodeURIComponent(msg + '\n\n' + name + ' <' + email + '>')}`;
+                    say('OPENING_MAIL_CLIENT');
+                }
+            } catch (e) { say('ERR // TRANSMISSION_FAILED. TRY_AGAIN', true); }
+            btn.disabled = false; btn.textContent = 'EXECUTE_SEND';
+        }
+
         function openProject(name) {
-            document.getElementById('detail-title').innerText = name;
+            fillProject(name);
             if (!isMobile) {
                 navTrigger.classList.remove('reverse-wipe');
                 detail.classList.remove('wipe-return');
@@ -909,7 +1018,7 @@
                     navTrigger.classList.add('reverse-wipe');
                     detail.classList.add('wipe-return');
                     setTimeout(() => { viewport.style.opacity = '1'; }, 850);
-                    setTimeout(() => { detail.classList.remove('visible', 'wipe-return'); navTrigger.classList.remove('reverse-wipe'); navTrigger.style.transform = ""; if (!loopRunning) requestAnimationFrame(scrollLoop); }, 1700);
+                    setTimeout(() => { detail.classList.remove('visible', 'wipe-return'); navTrigger.classList.remove('reverse-wipe'); navTrigger.style.transform = ""; if (!loopRunning) ensureLoop(); }, 1700);
                 });
             } else {
                 detail.classList.remove('visible');
@@ -959,7 +1068,7 @@
             
             let interval = setInterval(() => {
                 if(progress < 100) {
-                    progress += Math.random() * 2;
+                    progress += skipBoot ? 100 : Math.random() * 5 + 1;
                     if(progress > 100) progress = 100;
                     updateLoader(progress);
                 } else {
@@ -971,16 +1080,18 @@
         }
 
         function exitPreloader() {
-            if (!isBooted || exiting) return;
+            if (!isBooted) { skipBoot = true; return; }
+            if (exiting) return;
             exiting = true;
+            try { localStorage.setItem('monolith_seen', Date.now()); } catch (e) {}
             const pre = document.getElementById('preloader');
 
             // Mobile: simple fade (no wheel on mobile)
-            if (isMobile) {
+            if (isMobile || matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 pre.classList.add('exit');
                 setTimeout(() => { 
                     pre.style.display = 'none'; 
-                    requestAnimationFrame(scrollLoop);
+                    ensureLoop();
                 }, 800);
                 return;
             }
@@ -1005,36 +1116,33 @@
                 pre.style.display = 'none';
                 introWheel.remove(); // hands off to the real nav wheel, which sits in the exact same spot
                 hasEntered = true;
-                requestAnimationFrame(scrollLoop); // Start smooth scroll loop
+                ensureLoop(); // Start smooth scroll loop
             }, travelMs + 50);
         }
 
-        function scrollLoop() {
-            if (isMobile) return;
-            if (detail.classList.contains('visible')) { loopRunning = false; return; }
-            loopRunning = true;
+        function ensureLoop() { if (!loopRunning) { loopRunning = true; requestAnimationFrame(scrollLoop); } }
 
-            // Interpolate rotation
-            currentRotation += (targetRotation - currentRotation) * lerpFactor;
-            
+        /* Runs only while the wheel is moving, then goes idle */
+        function scrollLoop() {
+            if (isMobile || detail.classList.contains('visible')) { loopRunning = false; return; }
+            const diff = targetRotation - currentRotation;
+            const settled = Math.abs(diff) < 0.01;
+            currentRotation = settled ? targetRotation : currentRotation + diff * lerpFactor;
             wheel.style.transform = `rotate(${currentRotation}deg)`;
             updateUprightNumbers(currentRotation);
-
-            // Calculate active index
-            let newIdx = (Math.round(-currentRotation / 72) % 5 + 5) % 5;
-            slides.forEach((s, i) => s.classList.toggle('active', i === newIdx));
-            document.querySelectorAll('.inner-label').forEach((n, i) => n.classList.toggle('active', i === newIdx));
-            
-            // Dynamic Blur Effect based on rotation speed
-            const speed = Math.abs(targetRotation - currentRotation);
-            bg.style.filter = `grayscale(0.5) brightness(1.2) blur(${speed * 0.1}px)`;
-            bg.classList.toggle('hidden-bg', newIdx === 4);
-
+            const newIdx = (Math.round(-currentRotation / 72) % 5 + 5) % 5;
+            if (newIdx !== lastIdx) {
+                lastIdx = newIdx;
+                slides.forEach((sl, i) => sl.classList.toggle('active', i === newIdx));
+                labels.forEach((n, i) => n.classList.toggle('active', i === newIdx));
+                bg.classList.toggle('hidden-bg', newIdx === 4);
+            }
+            if (settled) { loopRunning = false; return; }
             requestAnimationFrame(scrollLoop);
         }
 
         function updateUprightNumbers(rotation) {
-            document.querySelectorAll('.inner-label').forEach((label, i) => {
+            labels.forEach((label, i) => {
                 const span = label.querySelector('span');
                 span.style.transform = `rotate(${- ( (72 * i) + rotation)}deg)`;
             });
@@ -1047,11 +1155,18 @@
             
             // Increment target based on scroll
             targetRotation -= e.deltaY * 0.3;
+            ensureLoop();
         };
 
         window.addEventListener('mousedown', exitPreloader);
         window.addEventListener('touchstart', exitPreloader);
-        window.addEventListener('load', runBoot);
+        window.addEventListener('load', () => {
+            if (document.documentElement.classList.contains('skip-loader')) {
+                isBooted = exiting = hasEntered = true;
+                if (!isMobile) bg.classList.add('booted');
+                ensureLoop();
+            } else runBoot();
+        });
     </script>
 </body>
 
