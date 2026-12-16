@@ -96,7 +96,7 @@
         }
 
         .calibration-wrap {
-            width: 520px;
+            width: fit-content;
             max-width: 86vw;
             display: flex;
             flex-direction: column;
@@ -115,6 +115,7 @@
             white-space: nowrap;
             text-transform: uppercase;
             margin-bottom: 6px;
+            margin-right: -2px; /* cancels the trailing letter-spacing so the word is truly centered */
         }
 
         .loader-brand .lb-base {
@@ -857,6 +858,7 @@
         let interacted = false;
         let exiting = false;
         let hasEntered = false;
+        let loopRunning = false;
 
         if (!isMobile) scrollHint.innerText = 'SCROLL_ON_THE_WHEEL_TO_NAVIGATE';
 
@@ -907,7 +909,7 @@
                     navTrigger.classList.add('reverse-wipe');
                     detail.classList.add('wipe-return');
                     setTimeout(() => { viewport.style.opacity = '1'; }, 850);
-                    setTimeout(() => { detail.classList.remove('visible', 'wipe-return'); navTrigger.classList.remove('reverse-wipe'); navTrigger.style.transform = ""; }, 1700);
+                    setTimeout(() => { detail.classList.remove('visible', 'wipe-return'); navTrigger.classList.remove('reverse-wipe'); navTrigger.style.transform = ""; if (!loopRunning) requestAnimationFrame(scrollLoop); }, 1700);
                 });
             } else {
                 detail.classList.remove('visible');
@@ -1008,7 +1010,9 @@
         }
 
         function scrollLoop() {
-            if (isMobile || detail.classList.contains('visible')) return;
+            if (isMobile) return;
+            if (detail.classList.contains('visible')) { loopRunning = false; return; }
+            loopRunning = true;
 
             // Interpolate rotation
             currentRotation += (targetRotation - currentRotation) * lerpFactor;
