@@ -24,6 +24,7 @@
             --title-font: 'Syne', sans-serif;
             --mono-font: 'Space Mono', monospace;
             --hazard-yellow: #ffcc00;
+            --wheel-outline: rgba(255, 204, 0, 0.35);
             --brand-width: 100px;
             --safety-gap: 60px;
             --header-height: 180px;
@@ -90,6 +91,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            clip-path: inset(0 0 0 0);
             transition: opacity 0.8s cubic-bezier(0.8, 0, 0.2, 1);
         }
 
@@ -159,7 +161,8 @@
 
         .loader-meta {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
+            gap: 14px;
             font-family: var(--mono-font);
             font-size: 10px;
             color: #fff;
@@ -171,14 +174,52 @@
             pointer-events: none;
         }
 
+        /* LOADER EXIT: wheel rolls in from the right and wipes the loader away */
+        #preloader.wheel-wipe {
+            pointer-events: none;
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path var(--wheel-travel-speed) cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .intro-wheel {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            width: var(--wheel-size);
+            height: var(--wheel-size);
+            z-index: 30001;
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transform: translateY(-50%) translateX(100vw) rotate(0deg);
+            will-change: transform;
+        }
+
+        .intro-wheel.run {
+            transition: transform var(--wheel-travel-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(-50%) translateX(calc(var(--wheel-size) / -2)) rotate(calc(var(--full-rotation) * -1));
+        }
+
+        .intro-disc {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid var(--wheel-outline);
+            background: #050505;
+            box-shadow: 
+                inset 0 0 80px rgba(0, 0, 0, 0.9), 
+                20px 0 100px rgba(0, 0, 0, 0.8),
+                0 0 0 10px rgba(255, 255, 255, 0.02);
+        }
+
         #any-key-prompt {
             font-family: var(--mono-font);
             font-size: 10px;
             color: var(--hazard-yellow);
             letter-spacing: 3px;
             opacity: 0;
-            text-align: center;
-            margin-top: 10px;
+            text-align: left;
+            margin-top: -10px; /* pulls it up tight under the status line */
         }
 
         #any-key-prompt.visible {
@@ -264,7 +305,7 @@
             font-family: var(--title-font);
             font-weight: 800;
             font-size: 48px;
-            color: #7e7c7c;
+            color: var(--hazard-yellow);
             line-height: 0.8;
             transform: scaleY(1.4);
         }
@@ -516,13 +557,23 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 2px solid #1a1a1a;
+            border: 2px solid var(--wheel-outline);
             background: #050505;
             box-shadow: 
                 inset 0 0 80px rgba(0, 0, 0, 0.9), 
                 20px 0 100px rgba(0, 0, 0, 0.8),
                 0 0 0 10px rgba(255, 255, 255, 0.02);
-            transition: transform 0.1s linear;
+            transition: transform 0.1s linear, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* HOVER STATE: shows the wheel is the active scroll control */
+        .nav-hub.wheel-hover #wheel {
+            border-color: var(--hazard-yellow);
+            box-shadow: 
+                inset 0 0 80px rgba(0, 0, 0, 0.9), 
+                20px 0 100px rgba(0, 0, 0, 0.8),
+                0 0 0 10px rgba(255, 204, 0, 0.06),
+                0 0 35px rgba(255, 204, 0, 0.25);
         }
 
         .inner-label {
@@ -804,17 +855,32 @@
         
         let isBooted = false;
         let interacted = false;
+        let exiting = false;
+        let hasEntered = false;
+
+        if (!isMobile) scrollHint.innerText = 'SCROLL_ON_THE_WHEEL_TO_NAVIGATE';
 
         /* SMOOTH SCROLLING ENGINE */
         let targetRotation = 0;
         let currentRotation = 0;
         const lerpFactor = 0.08; // Control smoothness
 
+        /* Is the pointer inside the circular wheel area? */
+        function isOverWheel(x, y) {
+            const r = navTrigger.getBoundingClientRect();
+            const radius = r.width / 2;
+            const dx = x - (r.left + radius);
+            const dy = y - (r.top + r.height / 2);
+            return (dx * dx + dy * dy) <= radius * radius;
+        }
+
         window.addEventListener('mousemove', (e) => {
             if (isMobile) return;
             cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
             const target = e.target;
-            cursor.classList.toggle('active', !!target.closest('a, button, input, textarea, [onclick], .close-project'));
+            const overWheel = hasEntered && !detail.classList.contains('visible') && isOverWheel(e.clientX, e.clientY);
+            navTrigger.classList.toggle('wheel-hover', overWheel);
+            cursor.classList.toggle('active', overWheel || !!target.closest('a, button, input, textarea, [onclick], .close-project'));
         });
 
         function openProject(name) {
@@ -903,13 +969,42 @@
         }
 
         function exitPreloader() {
-            if (!isBooted) return;
-            document.getElementById('preloader').classList.add('exit');
-            setTimeout(() => { 
-                if (!isMobile) bg.classList.add('booted'); 
-                document.getElementById('preloader').style.display = 'none'; 
+            if (!isBooted || exiting) return;
+            exiting = true;
+            const pre = document.getElementById('preloader');
+
+            // Mobile: simple fade (no wheel on mobile)
+            if (isMobile) {
+                pre.classList.add('exit');
+                setTimeout(() => { 
+                    pre.style.display = 'none'; 
+                    requestAnimationFrame(scrollLoop);
+                }, 800);
+                return;
+            }
+
+            // Desktop: wheel rolls in from the right and wipes the loader away
+            const introWheel = document.createElement('div');
+            introWheel.className = 'intro-wheel';
+            const disc = document.createElement('div');
+            disc.className = 'intro-disc';
+            wheel.querySelectorAll('.inner-label').forEach(l => disc.appendChild(l.cloneNode(true)));
+            introWheel.appendChild(disc);
+            document.body.appendChild(introWheel);
+
+            bg.classList.add('booted');
+            void introWheel.offsetWidth; // lock in the start position before animating
+
+            introWheel.classList.add('run');
+            pre.classList.add('wheel-wipe');
+
+            const travelMs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wheel-travel-speed')) * 1000 || 1700;
+            setTimeout(() => {
+                pre.style.display = 'none';
+                introWheel.remove(); // hands off to the real nav wheel, which sits in the exact same spot
+                hasEntered = true;
                 requestAnimationFrame(scrollLoop); // Start smooth scroll loop
-            }, 800);
+            }, travelMs + 50);
         }
 
         function scrollLoop() {
@@ -942,7 +1037,8 @@
         }
 
         window.onwheel = e => {
-            if (!isBooted || isMobile || detail.classList.contains('visible')) return;
+            if (!hasEntered || isMobile || detail.classList.contains('visible')) return;
+            if (!isOverWheel(e.clientX, e.clientY)) return; // scrolling only works on top of the wheel
             if (!interacted) { interacted = true; scrollHint.classList.add('hidden'); }
             
             // Increment target based on scroll
