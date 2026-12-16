@@ -12,7 +12,6 @@
     <meta property="og:description" content="High-performance digital architecture and brutalist aesthetics.">
     <meta property="og:image" content="https://YOUR_DOMAIN/profile.jpeg"> <!-- EDIT: absolute URL -->
     <meta name="twitter:card" content="summary_large_image">
-    <script>try{if(Date.now()-(+localStorage.getItem('monolith_seen')||0)<864e5)document.documentElement.classList.add('skip-loader')}catch(e){}</script>
     <link rel="icon" type="image/png" href="icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Syne:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     
@@ -23,7 +22,8 @@
         :root {
             --bg-color: #050505;
             --text-main: #eeeeee;
-            --wheel-size: 580px;
+            --wheel-size: min(580px, 78vh);
+            --content-left: calc(var(--wheel-size) / 2 + 30px);
             --title-font: 'Syne', sans-serif;
             --mono-font: 'Space Mono', monospace;
             --hazard-yellow: #ffcc00;
@@ -318,7 +318,7 @@
             height: 100vh;
             position: fixed;
             z-index: 10;
-            padding-left: 320px;
+            padding-left: var(--content-left);
             padding-right: calc(var(--brand-width) + var(--safety-gap));
             transition: opacity 0.8s ease;
         }
@@ -583,7 +583,7 @@
             left: 50%;
             top: 50%;
             transform-origin: 0% 0%;
-            transform: rotate(calc(72deg * var(--i))) translateX(220px);
+            transform: rotate(calc(72deg * var(--i))) translateX(calc(var(--wheel-size) * 0.379));
             transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
@@ -599,7 +599,7 @@
         }
 
         .inner-label.active {
-            transform: rotate(calc(72deg * var(--i))) translateX(250px);
+            transform: rotate(calc(72deg * var(--i))) translateX(calc(var(--wheel-size) * 0.431));
         }
 
         .inner-label.active span {
@@ -747,7 +747,6 @@
         #scroll-hint { font-size: 10px; opacity: 0.8; }
         .identity-name { font-family: var(--title-font); color: var(--hazard-yellow); letter-spacing: 3px; font-size: 1rem; margin-bottom: 10px; }
         :focus-visible { outline: 2px solid var(--hazard-yellow); outline-offset: 2px; }
-        html.skip-loader #preloader { display: none; }
         .work-item { display: flex; gap: 14px; width: 100%; max-width: 420px; text-align: left; background: transparent; color: #b5b5b5; border-bottom: 1px solid #1a1a1a; padding: 12px 0; font-size: 12px; letter-spacing: 2px; font-weight: 400; }
         .work-item:hover { background: transparent; color: var(--hazard-yellow); padding-left: 8px; }
         .work-item .wi-num { color: #666; } .work-item .wi-arrow { margin-left: auto; }
@@ -1099,7 +1098,6 @@
             if (!isBooted) { skipBoot = true; return; }
             if (exiting) return;
             exiting = true;
-            try { localStorage.setItem('monolith_seen', Date.now()); } catch (e) {}
             const pre = document.getElementById('preloader');
 
             // Mobile: simple fade (no wheel on mobile)
@@ -1176,13 +1174,7 @@
 
         window.addEventListener('mousedown', exitPreloader);
         window.addEventListener('touchstart', exitPreloader);
-        window.addEventListener('load', () => {
-            if (document.documentElement.classList.contains('skip-loader')) {
-                isBooted = exiting = hasEntered = true;
-                if (!isMobile) bg.classList.add('booted');
-                ensureLoop();
-            } else runBoot();
-        });
+        window.addEventListener('load', runBoot);
     </script>
 </body>
 
