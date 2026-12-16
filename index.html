@@ -23,8 +23,7 @@
         :root {
             --bg-color: #050505;
             --text-main: #eeeeee;
-            --wheel-size: clamp(420px, 72vh, 580px);
-            --content-left: calc(var(--wheel-size) / 2 + 30px);
+            --wheel-size: 580px;
             --title-font: 'Syne', sans-serif;
             --mono-font: 'Space Mono', monospace;
             --hazard-yellow: #ffcc00;
@@ -319,7 +318,7 @@
             height: 100vh;
             position: fixed;
             z-index: 10;
-            padding-left: var(--content-left);
+            padding-left: 320px;
             padding-right: calc(var(--brand-width) + var(--safety-gap));
             transition: opacity 0.8s ease;
         }
@@ -584,7 +583,7 @@
             left: 50%;
             top: 50%;
             transform-origin: 0% 0%;
-            transform: rotate(calc(72deg * var(--i))) translateX(calc(var(--wheel-size) * 0.379));
+            transform: rotate(calc(72deg * var(--i))) translateX(220px);
             transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
@@ -600,7 +599,7 @@
         }
 
         .inner-label.active {
-            transform: rotate(calc(72deg * var(--i))) translateX(calc(var(--wheel-size) * 0.431));
+            transform: rotate(calc(72deg * var(--i))) translateX(250px);
         }
 
         .inner-label.active span {
@@ -1068,7 +1067,7 @@
             
             let interval = setInterval(() => {
                 if(progress < 100) {
-                    progress += skipBoot ? 100 : Math.random() * 5 + 1;
+                    progress += skipBoot ? 100 : Math.random() * 2.5 + 0.5;
                     if(progress > 100) progress = 100;
                     updateLoader(progress);
                 } else {
