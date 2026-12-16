@@ -728,6 +728,14 @@
             .close-project { position: relative !important; bottom: 0 !important; left: 0 !important; margin-top: 20px; margin-left: 20px; margin-bottom: 40px; }
         }
 
+        .loader-brand.glitch { animation: brandGlitch 0.35s steps(2) 1; }
+        @keyframes brandGlitch {
+            0% { transform: translateX(0); opacity: 1; }
+            25% { transform: translateX(-4px); opacity: 0.6; }
+            50% { transform: translateX(3px); opacity: 1; }
+            75% { transform: translateX(-2px); opacity: 0.7; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
         /* ===== READABILITY / A11Y / RESPONSIVE ===== */
         .desc-container { font-size: 13px; line-height: 1.75; color: #b5b5b5; text-transform: none; }
         .scramble-body { max-width: 62ch; }
@@ -1030,7 +1038,15 @@
             const fill = document.getElementById('lb-fill');
             const perc = document.getElementById('loader-perc');
             const statusEl = document.getElementById('status-text');
-            let progress = 0;
+            let progress = 0, elapsed = 0;
+            // [ms, %] checkpoints: climbs, then holds while the "system" works
+            const pts = [[0,0],[500,0],[1100,18],[1500,18],[2300,41],[2800,41],[3600,67],[4000,67],[4700,92],[5100,92],[5800,100]];
+            function curve(t) {
+                for (let i = 1; i < pts.length; i++) {
+                    if (t <= pts[i][0]) { const [t0,p0] = pts[i-1], [t1,p1] = pts[i]; return p0 + (p1 - p0) * (t - t0) / (t1 - t0); }
+                }
+                return 100;
+            }
 
             // Status messages by progress threshold
             const messages = [
@@ -1060,6 +1076,7 @@
                     statusEl.classList.remove('tick');
                     void statusEl.offsetWidth;
                     statusEl.classList.add('tick');
+                    const brand = fill.parentElement; brand.classList.remove('glitch'); void brand.offsetWidth; brand.classList.add('glitch');
                 }
             }
 
@@ -1067,7 +1084,7 @@
             
             let interval = setInterval(() => {
                 if(progress < 100) {
-                    progress += skipBoot ? 100 : Math.random() * 2.5 + 0.5;
+                    elapsed += 50; progress = skipBoot ? 100 : curve(elapsed);
                     if(progress > 100) progress = 100;
                     updateLoader(progress);
                 } else {
