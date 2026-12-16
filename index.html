@@ -833,7 +833,7 @@
                         <div style="margin-top:10px;">
                             <button class="work-item" onclick="openProject('PILLAR_PROJECT')"><span class="wi-num">01</span><span>PILLAR_PROJECT</span><span class="wi-arrow">→</span></button>
                             <button class="work-item" onclick="openProject('VOID_CORE')"><span class="wi-num">02</span><span>VOID_CORE</span><span class="wi-arrow">→</span></button>
-                            <button class="work-item" onclick="openProject('iGLOO')"><span class="wi-num">03</span><span>iGLOO</span><span class="wi-arrow">→</span></button>
+                            <button class="work-item" onclick="openProject('MAX_ASSISTANT')"><span class="wi-num">03</span><span>MAX_ASSISTANT</span><span class="wi-arrow">→</span></button>                        
                         </div>
                     </div>
                 </div>
@@ -956,10 +956,10 @@
                 problem: 'An experiment in rendering large, abstract scenes in the browser with minimal overhead.',
                 result: 'A custom-shader prototype that runs at a steady frame rate and became the base for later visual work.',
                 stack: ['GLSL', 'THREE.JS', 'VITE'] },
-            iGLOO: { year: '2025', role: 'FULL-STACK', status: 'LIVE', image: 'projects/igloo.jpg', link: '',
-                problem: 'A small team needed one place to manage content and deploy updates without a heavy CMS.',
-                result: 'A lightweight, containerised platform the team now ships updates on without developer help.',
-                stack: ['NEXT.JS', 'NODE.JS', 'AWS', 'DOCKER'] }
+           MAX_ASSISTANT: { year: '2026', role: 'DESIGN + DEV', status: 'PROTOTYPE', image: 'projects/max-assistant.jpg', link: '',
+                problem: 'Phone assistants feel boxed in. The goal: a personal AI that floats over any screen and answers to "Hey MAX".',
+                result: 'A working Android floating-bubble chat powered by Gemini, tested on a Sony Xperia. Voice wake word and phone control are in development.',
+                stack: ['ANDROID', 'GEMINI API', 'GITHUB PAGES', 'GITHUB ACTIONS'] }
         };
 
         function fillProject(name) {
