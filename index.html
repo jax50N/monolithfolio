@@ -94,28 +94,67 @@
         }
 
         .calibration-wrap {
-            width: 400px;
+            width: 520px;
+            max-width: 86vw;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
         }
 
-        .scan-line {
-            height: 2px;
-            background: var(--hazard-yellow);
-            width: 0%;
-            box-shadow: 0 0 15px var(--hazard-yellow);
-            transition: width 0.1s linear;
+        /* WORDMARK: invisible until the yellow fill is revealed by progress */
+        .loader-brand {
+            position: relative;
+            align-self: flex-start;
+            font-family: var(--title-font);
+            font-weight: 800;
+            font-size: clamp(2.2rem, 9vw, 4.2rem);
+            line-height: 0.95;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            text-transform: uppercase;
+            margin-bottom: 6px;
         }
 
-        .hex-stream {
+        .loader-brand .lb-base {
+            display: block;
+            visibility: hidden; /* keeps layout size, but invisible */
+        }
+
+        .loader-brand .lb-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: block;
+            color: var(--hazard-yellow);
+            clip-path: inset(0 100% 0 0);
+            filter: drop-shadow(0 0 12px rgba(255, 204, 0, 0.25));
+        }
+
+        /* STATUS LOG */
+        .status-log {
             font-family: var(--mono-font);
             font-size: 10px;
-            color: #FFD700;
-            height: 40px;
+            letter-spacing: 3px;
+            color: #888;
+            height: 14px;
+            line-height: 14px;
+            white-space: nowrap;
             overflow: hidden;
-            word-break: break-all;
-            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .status-log .status-caret {
+            color: var(--hazard-yellow);
+            margin-right: 10px;
+        }
+
+        .status-log #status-text.tick {
+            animation: statusTick 0.35s ease-out;
+        }
+
+        @keyframes statusTick {
+            0% { opacity: 0; transform: translateX(-6px); }
+            100% { opacity: 1; transform: translateX(0); }
         }
 
         .loader-meta {
@@ -643,12 +682,15 @@
     
     <div id="preloader">
         <div class="calibration-wrap">
+            <div class="loader-brand">
+                <span class="lb-base">MONOLITH</span>
+                <span class="lb-fill" id="lb-fill" aria-hidden="true">MONOLITH</span>
+            </div>
             <div class="loader-meta">
                 <span>SYSTEM_CALIBRATION</span>
                 <span id="loader-perc">000%</span>
             </div>
-            <div class="scan-line" id="scan-line"></div>
-            <div class="hex-stream" id="hex-stream"></div>
+            <div class="status-log"><span class="status-caret">&gt;</span><span id="status-text">BOOT_SEQUENCE</span></div>
             <div id="any-key-prompt">RUN_INITIALIZATION</div>
         </div>
     </div>
@@ -809,25 +851,49 @@
 
         /* REDESIGNED CALIBRATION LOADER */
         function runBoot() {
-            const scan = document.getElementById('scan-line');
+            const fill = document.getElementById('lb-fill');
             const perc = document.getElementById('loader-perc');
-            const stream = document.getElementById('hex-stream');
+            const statusEl = document.getElementById('status-text');
             let progress = 0;
 
-            const hexChars = '0123456789ABCDEF';
+            // Status messages by progress threshold
+            const messages = [
+                [0, 'BOOT_SEQUENCE'],
+                [15, 'LOADING_ASSETS'],
+                [35, 'MOUNTING_WHEEL'],
+                [55, 'SYNC_ARCHIVE'],
+                [75, 'CALIBRATING_VOID'],
+                [92, 'VERIFYING_INTEGRITY'],
+                [100, 'READY']
+            ];
+            let currentMsg = -1;
+
+            function updateLoader(p) {
+                // Wordmark hazard fill
+                fill.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+
+                // Percentage
+                perc.innerText = Math.floor(p).toString().padStart(3, '0') + "%";
+
+                // Status text
+                let idx = 0;
+                for (let i = 0; i < messages.length; i++) if (p >= messages[i][0]) idx = i;
+                if (idx !== currentMsg) {
+                    currentMsg = idx;
+                    statusEl.innerText = messages[idx][1];
+                    statusEl.classList.remove('tick');
+                    void statusEl.offsetWidth;
+                    statusEl.classList.add('tick');
+                }
+            }
+
+            updateLoader(0);
             
             let interval = setInterval(() => {
                 if(progress < 100) {
                     progress += Math.random() * 2;
                     if(progress > 100) progress = 100;
-                    
-                    scan.style.width = progress + "%";
-                    perc.innerText = Math.floor(progress).toString().padStart(3, '0') + "%";
-                    
-                    // Hex stream effect
-                    let hex = '';
-                    for(let i=0; i<80; i++) hex += hexChars[Math.floor(Math.random()*16)];
-                    stream.innerText = hex;
+                    updateLoader(progress);
                 } else {
                     clearInterval(interval);
                     isBooted = true;
