@@ -956,10 +956,10 @@
                 problem: 'An experiment in rendering large, abstract scenes in the browser with minimal overhead.',
                 result: 'A custom-shader prototype that runs at a steady frame rate and became the base for later visual work.',
                 stack: ['GLSL', 'THREE.JS', 'VITE'] },
-           MAX_ASSISTANT: { year: '2026', role: 'DESIGN + DEV', status: 'PROTOTYPE', image: 'projects/max-assistant.jpg', link: '',
-                problem: 'Phone assistants feel boxed in. The goal: a personal AI that floats over any screen and answers to "Hey MAX".',
-                result: 'A working Android floating-bubble chat powered by Gemini, tested on a Sony Xperia. Voice wake word and phone control are in development.',
-                stack: ['ANDROID', 'GEMINI API', 'GITHUB PAGES', 'GITHUB ACTIONS'] }
+            MAX_ASSISTANT: { year: '2026', role: 'DESIGN + DEV', status: 'PROTOTYPE', image: 'projects/max-assistant.jpg', link: 'https://github.com/jax50N/MAX', linkText: 'VIEW_ON_GITHUB ↗',
+                problem: 'Phone assistants struggle with mixed Malayalam and English, and give little control over what they remember.',
+                result: 'A native Android voice assistant prototype that takes Malayalam, Manglish and English, aims to wake on "Hey MAX", controls basic phone functions and keeps an editable memory.',
+                stack: ['KOTLIN', 'ANDROID', 'GEMINI API', 'VOSK'] }
         };
 
         function fillProject(name) {
@@ -969,7 +969,7 @@
             $('detail-problem').innerText = p.problem || '';
             $('detail-result').innerText = p.result || '';
             $('detail-stack').innerHTML = (p.stack || []).map(t => `<span class="chip">${t}</span>`).join('');
-            const link = $('detail-link'); link.style.display = p.link ? '' : 'none'; if (p.link) link.href = p.link;
+            const link = $('detail-link'); link.style.display = p.link ? '' : 'none'; if (p.link) link.href = p.link; link.textContent = p.linkText || 'VIEW_PROJECT ↗';
             const m = $('detail-media'); m.innerHTML = '<div class="media-placeholder">PREVIEW_PENDING</div>';
             if (p.image) { const img = new Image(); img.alt = name + ' preview'; img.onload = () => { m.innerHTML = ''; m.appendChild(img); }; img.src = p.image; }
             detail.scrollTop = 0;
