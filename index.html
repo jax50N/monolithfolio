@@ -817,6 +817,11 @@
             .m-foot { gap: 6px; padding-top: 6px; }
             .m-foot > * { padding: 10px; }
         }
+        @media (max-width: 768px) {
+            .m-body .stable-h1, #project-detail .stable-h1, #m-home h2 { white-space: nowrap; max-width: 100%; }
+            .detail-header-wrap { display: block; }
+            .identity-name { font-size: 3.8vw !important; letter-spacing: 1px; line-height: 1.6; overflow-wrap: anywhere; }
+        }
     </style>
 </head>
 
@@ -1240,6 +1245,16 @@
             pf.append(document.getElementById('detail-link'), document.getElementById('close-project-btn'));
             detail.append(pf);
 
+            /* shrink long titles until they fit the screen */
+            const fit = () => document.querySelectorAll('.m-body .stable-h1, #detail-title').forEach(h => {
+                h.style.fontSize = '';
+                const r = h.clientWidth / h.scrollWidth;
+                if (r < 1) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * r * 0.97 + 'px';
+            });
+            document.fonts.ready.then(fit);
+            document.fonts.addEventListener('loadingdone', fit);
+            window.addEventListener('resize', fit);
+
             /* phone back button and on-screen buttons share one path */
             const render = () => {
                 const { page, project } = history.state || {};
@@ -1248,6 +1263,7 @@
                 detail.classList.toggle('visible', !!project);
                 home.inert = page !== undefined;
                 sheet.inert = !!project;
+                fit();
             };
             openProject = name => { fillProject(name); history.pushState({ ...history.state, project: name }, ''); render(); };
             closeProject = () => history.back();
