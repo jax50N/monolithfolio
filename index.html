@@ -797,6 +797,33 @@
             .detail-block p { font-size: 12px; }
             .close-project { position: fixed !important; bottom: 10px !important; left: 20px !important; margin: 0; padding: 10px; }
         }
+        /* MOBILE: swipe screens + bottom tabs (desktop untouched) */
+        #tabs { display: none; }
+        @media (max-width: 768px) {
+            body, html { overflow: hidden !important; height: 100%; }
+            .brand-pillar { height: 68px; padding-bottom: 8px; }
+            .brand-pillar::after { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 8px; animation-name: hazardAcross; }
+            @keyframes hazardAcross { from { background-position: 0 0; } to { background-position: 34px 0; } }
+            #viewport { position: fixed; top: 68px; bottom: 56px; left: 0; height: auto; padding: 0; }
+            .text-frame { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+            .slide { flex: 0 0 100%; height: 100%; margin: 0; padding: 0 20px 12px; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; }
+            .slide-header { height: auto; padding: 22px 0 12px; margin-bottom: 16px; border-bottom: 1px solid #222; }
+            .slide-header .stable-h1 { font-size: 13vw; }
+            .content-layout { flex-grow: 0; gap: 14px; }
+            .side-info { flex-direction: row; gap: 18px; }
+            .side-info b { margin-right: 6px; color: var(--hazard-yellow); }
+            .slide > * { opacity: 0; transform: translateX(40px); transition: opacity 0.5s, transform 0.5s; }
+            .slide.active > * { opacity: 1; transform: none; }
+            .slide.active > .content-layout { transition-delay: 0.1s; }
+            .work-item { max-width: none; border: 1px solid #222; padding: 18px 14px; margin-bottom: 10px; background: rgba(8,8,8,0.7); }
+            .bento-grid { grid-template-columns: 1fr 1fr; }
+            .map-container { height: 120px; flex-shrink: 0; }
+            .profile-watermark { left: 50%; width: 100vw; height: 100vw; top: 68%; }
+            .profile-watermark.booted { animation: none; opacity: 0.18; }
+            #tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 56px; z-index: 12; background: #050505; border-top: 1px solid #1a1a1a; }
+            #tabs button { flex: 1; padding: 0; background: transparent; color: #666; border-top: 3px solid transparent; letter-spacing: 2px; }
+            #tabs button.on { color: var(--hazard-yellow); border-top-color: var(--hazard-yellow); }
+        }
     </style>
 </head>
 
@@ -1196,6 +1223,29 @@
         window.addEventListener('mousedown', exitPreloader);
         window.addEventListener('touchstart', exitPreloader);
         window.addEventListener('load', runBoot);
+    </script>
+    <nav id="tabs" aria-label="Sections"></nav>
+    <script>
+        if (isMobile) {
+            const frame = document.querySelector('.text-frame'), tabs = document.getElementById('tabs');
+            scrollHint.innerText = 'SWIPE_TO_NAVIGATE →';
+            bg.classList.add('booted');
+            slides.forEach((sl, i) => {
+                const b = document.createElement('button');
+                b.textContent = '0' + (i + 1);
+                b.setAttribute('aria-label', sl.id);
+                b.onclick = () => frame.scrollTo({ left: i * frame.clientWidth, behavior: 'smooth' });
+                tabs.appendChild(b);
+            });
+            const show = () => {
+                const n = Math.round(frame.scrollLeft / frame.clientWidth);
+                slides.forEach((sl, i) => sl.classList.toggle('active', i === n));
+                [...tabs.children].forEach((b, i) => b.classList.toggle('on', i === n));
+                bg.classList.toggle('hidden-bg', n === 4);
+            };
+            frame.addEventListener('scroll', show, { passive: true });
+            show();
+        }
     </script>
 </body>
 
