@@ -774,6 +774,29 @@
         @media (max-width: 768px) { .detail-grid { grid-template-columns: 1fr; gap: 24px; } .desc-container { font-size: 14px; } }
         @media (max-height: 700px) { :root { --header-height: 110px; } .stable-h1 { font-size: clamp(2rem, 5vw, 3.2rem); } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+        .detail-header-wrap { right: calc(var(--brand-width) + 20px); justify-content: space-between; }
+        @media (max-width: 768px) { .detail-header-wrap { right: 20px; } .detail-header-wrap .detail-link { align-self: flex-end; } }
+        /* PROJECT PAGE: single screen, no scroll */
+        #project-detail { overflow: hidden; }
+        .detail-header-wrap { right: calc(var(--brand-width) + 30px); flex-direction: row; justify-content: space-between; align-items: center; }
+        @media (min-width: 769px) {
+            #project-detail .desc-container { height: calc(100vh - 230px); padding-bottom: 0; }
+            .detail-grid { max-height: 100%; }
+            .detail-media { max-height: calc(100vh - 230px); }
+        }
+        @media (max-width: 768px) {
+            #project-detail { height: 100dvh; }
+            .detail-header-wrap { top: 72px; right: 20px; flex-direction: row; align-items: center; gap: 10px; }
+            #project-detail .stable-h1 { font-size: 5.5vw; }
+            .detail-header-wrap .detail-link { padding: 8px; font-size: 8px; letter-spacing: 1px; white-space: nowrap; }
+            #project-detail .desc-container { width: calc(100% - 40px) !important; margin-top: 118px; font-size: 11px; line-height: 1.5; }
+            .detail-grid { gap: 10px; }
+            .detail-media { aspect-ratio: auto; height: 20vh; }
+            .detail-meta { margin-bottom: 8px; gap: 18px; }
+            .detail-block { margin-bottom: 8px; }
+            .detail-block p { font-size: 12px; }
+            .close-project { position: fixed !important; bottom: 10px !important; left: 20px !important; margin: 0; padding: 10px; }
+        }
     </style>
 </head>
 
@@ -884,7 +907,7 @@
     </main>
 
     <section id="project-detail" aria-label="Project details">
-        <div class="detail-header-wrap"><h1 class="stable-h1" id="detail-title">PROJECT</h1></div>
+        <div class="detail-header-wrap"><h1 class="stable-h1" id="detail-title">PROJECT</h1><a class="detail-link" id="detail-link" target="_blank" rel="noopener">VIEW_PROJECT ↗</a></div>
         <div class="desc-container" id="detail-desc-container">
             <div class="detail-grid">
                 <div class="detail-media" id="detail-media"></div>
@@ -893,7 +916,6 @@
                     <div class="detail-block"><h3>PROBLEM</h3><p id="detail-problem"></p></div>
                     <div class="detail-block"><h3>RESULT</h3><p id="detail-result"></p></div>
                     <div class="detail-block"><h3>STACK</h3><div class="chip-row" id="detail-stack"></div></div>
-                    <a class="detail-link" id="detail-link" target="_blank" rel="noopener">VIEW_PROJECT ↗</a>
                 </div>
             </div>
         </div>
